@@ -133,10 +133,33 @@ select:focus-visible {
   text-transform: uppercase;
 }
 
+.sale-badge {
+  align-self: flex-start;
+  margin: 0.15rem 0 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .card-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.7rem;
   margin: 0.8rem 0 0;
   font-size: 1.25rem;
   font-weight: 700;
+}
+
+.old-price {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .stock {
