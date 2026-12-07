@@ -39,6 +39,12 @@ export function Catalog({ products }: { products: Product[] }) {
     return [...unique];
   }, [products]);
 
+  function resetFilters() {
+    setQuery("");
+    setCategory(allCategories);
+    setSort("default");
+  }
+
   const visibleProducts = sortByPrice(
     products.filter((product) => {
       const nameMatches = matchesName(product.name, query);
@@ -103,6 +109,11 @@ export function Catalog({ products }: { products: Product[] }) {
             <option value="price-asc">Від дешевих до дорогих</option>
             <option value="price-desc">Від дорогих до дешевих</option>
           </select>
+        </div>
+        <div className="field field-action">
+          <button type="button" className="reset-filters" onClick={resetFilters}>
+            Скинути фільтри
+          </button>
         </div>
       </form>
 
