@@ -169,6 +169,10 @@ select:focus-visible {
 }
 
 @media (min-width: 1040px) {
+  .filters {
+    grid-template-columns: 1.4fr 0.9fr 1.1fr;
+  }
+
   .product-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

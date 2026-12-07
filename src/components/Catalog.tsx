@@ -6,6 +6,24 @@ import type { Product } from "@/types/product";
 
 const allCategories = "all";
 
+type PriceSort = "default" | "price-asc" | "price-desc";
+
+function isPriceSort(value: string): value is PriceSort {
+  return value === "default" || value === "price-asc" || value === "price-desc";
+}
+
+function sortByPrice(products: Product[], sort: PriceSort) {
+  if (sort === "default") {
+    return products;
+  }
+
+  const sorted = [...products];
+  sorted.sort((left, right) =>
+    sort === "price-asc" ? left.price - right.price : right.price - left.price,
+  );
+  return sorted;
+}
+
 function matchesName(name: string, query: string) {
   const normalizedQuery = query.trim().toLocaleLowerCase("uk");
   return name.toLocaleLowerCase("uk").includes(normalizedQuery);
@@ -14,18 +32,22 @@ function matchesName(name: string, query: string) {
 export function Catalog({ products }: { products: Product[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(allCategories);
+  const [sort, setSort] = useState<PriceSort>("default");
 
   const categories = useMemo(() => {
     const unique = new Set(products.map((product) => product.category));
     return [...unique];
   }, [products]);
 
-  const visibleProducts = products.filter((product) => {
-    const nameMatches = matchesName(product.name, query);
-    const categoryMatches =
-      category === allCategories || product.category === category;
-    return nameMatches && categoryMatches;
-  });
+  const visibleProducts = sortByPrice(
+    products.filter((product) => {
+      const nameMatches = matchesName(product.name, query);
+      const categoryMatches =
+        category === allCategories || product.category === category;
+      return nameMatches && categoryMatches;
+    }),
+    sort,
+  );
 
   return (
     <section className="catalog" aria-labelledby="catalog-heading">
@@ -63,6 +85,23 @@ export function Catalog({ products }: { products: Product[] }) {
                 {item}
               </option>
             ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="product-sort">Сортування</label>
+          <select
+            id="product-sort"
+            value={sort}
+            onChange={(event) => {
+              const value = event.target.value;
+              if (isPriceSort(value)) {
+                setSort(value);
+              }
+            }}
+          >
+            <option value="default">За замовчуванням</option>
+            <option value="price-asc">Від дешевих до дорогих</option>
+            <option value="price-desc">Від дорогих до дешевих</option>
           </select>
         </div>
       </form>
