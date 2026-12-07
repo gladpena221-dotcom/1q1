@@ -106,6 +106,10 @@ export function Catalog({ products }: { products: Product[] }) {
         </div>
       </form>
 
+      <p className="result-count" aria-live="polite">
+        Знайдено товарів: {visibleProducts.length}
+      </p>
+
       {visibleProducts.length === 0 ? (
         <p className="empty" role="status">
           Товарів не знайдено

@@ -96,6 +96,12 @@ select:focus-visible {
   border-color: var(--green);
 }
 
+.result-count {
+  margin: 0 0 1rem;
+  color: var(--green-deep);
+  font-weight: 700;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: 1fr;
