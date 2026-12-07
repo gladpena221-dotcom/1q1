@@ -32,7 +32,13 @@ export function Catalog({ products }: { products: Product[] }) {
       <h1 id="catalog-heading">Smart Catalog</h1>
       <p className="lede">Демонстраційний каталог товарів для робочого столу.</p>
 
-      <form className="filters" role="search">
+      <form
+        className="filters"
+        role="search"
+        onSubmit={(event) => {
+          event.preventDefault();
+        }}
+      >
         <div className="field">
           <label htmlFor="product-search">Пошук за назвою</label>
           <input
